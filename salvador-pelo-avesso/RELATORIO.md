@@ -88,7 +88,7 @@ Python 3.13, NumPy, OpenCV 5.1, SciPy (filtros, convolução, reverbs sintético
 
 ### 6. Entregáveis (pasta `entregas/`)
 
-- `SALVADOR_PELO_AVESSO_JOVEMRARO_FINAL.mp4`: 1080×1920, 9:16, 30 fps, H.264 High, AAC 256 kbps 48 kHz, 60,0 s, sem marca-d'água.
+- `SALVADOR_PELO_AVESSO_JOVEMRARO_FINAL.mp4`: 1080×1920, 9:16, 30 fps, H.264 High (2 passagens, ~9 Mbps), AAC 256 kbps 48 kHz estéreo, exatamente 60,0 s (1800 quadros), sem marca-d'água, 69 MB.
 - `SALVADOR_PELO_AVESSO_JOVEMRARO_SEM_AUDIO.mp4`
 - `clipes/01…12_*.mp4`: as 12 cenas do roteiro, 5 s cada.
 - `contato_qc.jpg`: um quadro de cada cena.
@@ -97,7 +97,26 @@ Python 3.13, NumPy, OpenCV 5.1, SciPy (filtros, convolução, reverbs sintético
 
 A resolução é 1080×1920, não 2160×3840. As imagens-fonte têm 941×1672: exportar em 4K só ampliaria os pixels, sem ganho real.
 
-### 7. Reproduzir / editar
+### 7. Controle de qualidade (medido no arquivo final)
+
+| Item | Resultado |
+|---|---|
+| Duração | 1800 quadros = 60,00 s; áudio 60,01 s |
+| Formato | 1080×1920, 30 fps, H.264 + AAC 48 kHz estéreo |
+| Clipes | 12 × 150 quadros (5,0 s) |
+| Apagão (30,7–31,4 s) | imagem preta, áudio −81 dB (silêncio) |
+| Final (59,6–60 s) | silêncio absoluto; logo legível de 57,6 s até o último quadro |
+| Ordem das imagens | conforme a tabela da seção 2 (folha `contato_qc.jpg`) |
+| Grafia | JOVEMRARO / ALÉM DO QUE SE VÊ vêm da imagem oficial, sem retipografia |
+| POV | todo o filme narrativo em primeira pessoa; só a assinatura sai do POV |
+
+Limitações que permanecem:
+- Animação 2.5D, não CGI fotorrealista.
+- Pessoas com movimento sutil.
+- Vozes sem palavras.
+- Resolução nativa das imagens (941×1672) ampliada para 1080×1920.
+
+### 8. Reproduzir / editar
 
 ```
 pip install opencv-python-headless numpy scipy
@@ -111,7 +130,7 @@ for s in A B D E F L; do python3 scripts/render.py $s & done; wait
 - `scripts/scenes.py`: câmera, máscaras e efeitos de cada bloco.
 - `python3 scripts/render.py A --preview 15`: pré-visualização rápida em JPEG.
 
-### 8. Para chegar ao CGI fotorrealista do briefing
+### 9. Para chegar ao CGI fotorrealista do briefing
 
 Vincule a conta Figma à Weave (app.weavy.ai → Settings → Profile). Com isso é possível gerar cada transição em modelos de vídeo por primeiro/último quadro, usando estes mesmos keyframes e esta mesma linha do tempo. Cada geração consome créditos da conta e precisa da sua aprovação.
 
